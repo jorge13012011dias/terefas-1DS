@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+ <head>
+
+  <meta charset="UTF-8">
+
+  <title>Tarefas do 1DS</title>
+
+  <style>
+
+   body{
+    font-family: Arial;
+    background:#f2f2f2;
+   }
+
+   .principal{
+    display:flex;
+    justify-content:center;
+    gap:40px;
+    margin-top:50px;
+   }
+
+   .formulario{
+    background:white;
+    width:300px;
+    padding:20px;
+    border-radius:10px;
+   }
+
+   .lista{
+    background:white;
+    width:300px;
+    padding:20px;
+    border-radius:10px;
+   }
+
+   input{
+    width:90%;
+    padding:8px;
+    margin:5px;
+   }
+
+   button{
+    padding:10px;
+    margin-top:10px;
+    width:95%;
+   }
+
+   li{
+    margin-top:8px;
+   }
+
+   .excluir{
+    margin-left:10px;
+    background:red;
+    color:white;
+    border:none;
+    padding:5px;
+    cursor:pointer;
+   }
+
+  </style>
+
+ </head>
+
+ <body>
+
+  <div class="principal">
+
+   <div class="formulario">
+
+    <h2>Criar tarefa</h2>
+
+    <input id="materia" placeholder="Que materia">
+
+    <input id="tarefa" placeholder="O que tem que fazer">
+
+    <input type="date" id="data">
+
+    <input type="file" id="arquivo">
+
+    <button onclick="adicionarTarefa()">Adicionar tarefa</button>
+
+   </div>
+
+   <div class="lista">
+
+    <h2>Lista de tarefas</h2>
+
+    <ul id="lista"></ul>
+
+   </div>
+
+  </div>
+
+  <script>
+
+   function adicionarTarefa(){
+
+    let materia = document.getElementById("materia").value;
+
+    let tarefa = document.getElementById("tarefa").value;
+
+    let data = document.getElementById("data").value;
+
+    let arquivo = document.getElementById("arquivo").files[0];
+
+    if(materia === "" || tarefa === "" || data === ""){
+     alert("Preencha matéria, tarefa e data");
+     return;
+    }
+
+    let item = document.createElement("li");
+
+    item.textContent = materia + " - " + tarefa + " (Entrega: " + data + ") ";
+
+    if(arquivo){
+
+     let link = document.createElement("a");
+
+     link.href = URL.createObjectURL(arquivo);
+
+     link.textContent = "Abrir arquivo";
+
+     link.target = "_blank";
+
+     item.appendChild(link);
+
+    }
+
+    let botaoExcluir = document.createElement("button");
+
+    botaoExcluir.textContent = "Excluir";
+
+    botaoExcluir.className = "excluir";
+
+    botaoExcluir.onclick = function(){
+
+     item.remove();
+
+    }
+
+    item.appendChild(botaoExcluir);
+
+    document.getElementById("lista").appendChild(item);
+
+    document.getElementById("materia").value = "";
+
+    document.getElementById("tarefa").value = "";
+
+    document.getElementById("data").value = "";
+
+    document.getElementById("arquivo").value = "";
+
+   }
+
+  </script>
+
+ </body>
+
+</html>
